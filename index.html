@@ -1,0 +1,274 @@
+<!DOCTYPE html><html class="light" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Vallumi Papelaria</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="icon" type="image/png" href="assets/logo.png"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e6e2dd",
+                        "surface-container-high": "#ebe8e3",
+                        "surface-container": "#f1ede8",
+                        "tertiary-fixed": "#fbddc5",
+                        "primary": "#7d5700",
+                        "background": "#fdf9f4",
+                        "on-tertiary-fixed-variant": "#564331",
+                        "on-tertiary-fixed": "#27180a",
+                        "primary-container": "#d9a441",
+                        "on-background": "#1c1c19",
+                        "on-secondary-container": "#69645d",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#4a4640",
+                        "outline-variant": "#d3c4b1",
+                        "inverse-on-surface": "#f4f0eb",
+                        "secondary-fixed-dim": "#cdc5be",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed-dim": "#f5bd58",
+                        "surface-container-low": "#f7f3ee",
+                        "surface-container-highest": "#e6e2dd",
+                        "on-surface-variant": "#4f4536",
+                        "tertiary": "#705a47",
+                        "secondary-container": "#e9e1d9",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#271900",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#1c1c19",
+                        "inverse-primary": "#f5bd58",
+                        "surface-tint": "#7d5700",
+                        "on-primary-fixed-variant": "#5f4100",
+                        "secondary-fixed": "#e9e1d9",
+                        "tertiary-container": "#c3a892",
+                        "secondary": "#625e57",
+                        "surface-bright": "#fdf9f4",
+                        "primary-fixed": "#ffdeaa",
+                        "surface-dim": "#ddd9d5",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#1e1b16",
+                        "tertiary-fixed-dim": "#ddc2aa",
+                        "on-error": "#ffffff",
+                        "outline": "#817564",
+                        "surface": "#fdf9f4",
+                        "on-tertiary-container": "#503d2c",
+                        "on-primary-container": "#573c00",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#31302d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "24px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "stack-sm": "12px",
+                        "container-max": "480px",
+                        "stack-lg": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["EB Garamond"],
+                        "body-md": ["DM Sans"],
+                        "display-lg": ["EB Garamond"],
+                        "headline-md": ["EB Garamond"],
+                        "display-lg-mobile": ["EB Garamond"],
+                        "label-md": ["DM Sans"],
+                        "body-lg": ["DM Sans"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                        "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #fdf9f4; /* Theme background */
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(233, 225, 217, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(125, 87, 0, 0.1);
+        }
+        .sparkle-container {
+            position: absolute;
+            pointer-events: none;
+            z-index: 10;
+        }
+        @keyframes drift {
+            0% { transform: translateY(0) rotate(0); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-20px) rotate(45deg); opacity: 0; }
+        }
+        .sparkle-anim {
+            animation: drift 3s ease-in-out infinite;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 4s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed overflow-x-hidden">
+<!-- Subtle Atmospheric Particles -->
+<div class="fixed inset-0 pointer-events-none opacity-20" id="particles"><div style="width: 5.30128px; height: 5.30128px; background: rgb(125, 87, 0); position: absolute; left: 29.4139%; top: 89.6434%; border-radius: 50%; opacity: 0.234674; filter: blur(1px);"></div><div style="width: 4.79626px; height: 4.79626px; background: rgb(217, 164, 65); position: absolute; left: 84.1505%; top: 66.2239%; border-radius: 50%; opacity: 0.0315892; filter: blur(1px);"></div><div style="width: 2.52059px; height: 2.52059px; background: rgb(251, 221, 197); position: absolute; left: 6.08117%; top: 27.8344%; border-radius: 50%; opacity: 0.223452; filter: blur(1px);"></div><div style="width: 2.38986px; height: 2.38986px; background: rgb(125, 87, 0); position: absolute; left: 69.5472%; top: 38.1645%; border-radius: 50%; opacity: 0.403796; filter: blur(1px);"></div><div style="width: 3.93532px; height: 3.93532px; background: rgb(251, 221, 197); position: absolute; left: 90.5015%; top: 59.7164%; border-radius: 50%; opacity: 0.491208; filter: blur(1px);"></div><div style="width: 5.70175px; height: 5.70175px; background: rgb(217, 164, 65); position: absolute; left: 91.3412%; top: 91.7695%; border-radius: 50%; opacity: 0.0846627; filter: blur(1px);"></div><div style="width: 5.32628px; height: 5.32628px; background: rgb(125, 87, 0); position: absolute; left: 39.4347%; top: 85.0176%; border-radius: 50%; opacity: 0.172826; filter: blur(1px);"></div><div style="width: 4.60862px; height: 4.60862px; background: rgb(217, 164, 65); position: absolute; left: 19.003%; top: 20.1901%; border-radius: 50%; opacity: 0.478377; filter: blur(1px);"></div><div style="width: 2.56953px; height: 2.56953px; background: rgb(125, 87, 0); position: absolute; left: 66.0693%; top: 90.7438%; border-radius: 50%; opacity: 0.376918; filter: blur(1px);"></div><div style="width: 5.80228px; height: 5.80228px; background: rgb(217, 164, 65); position: absolute; left: 15.3784%; top: 65.498%; border-radius: 50%; opacity: 0.407405; filter: blur(1px);"></div><div style="width: 3.50611px; height: 3.50611px; background: rgb(251, 221, 197); position: absolute; left: 46.3446%; top: 75.4235%; border-radius: 50%; opacity: 0.2125; filter: blur(1px);"></div><div style="width: 4.12062px; height: 4.12062px; background: rgb(217, 164, 65); position: absolute; left: 63.1464%; top: 98.6662%; border-radius: 50%; opacity: 0.141377; filter: blur(1px);"></div><div style="width: 4.39702px; height: 4.39702px; background: rgb(125, 87, 0); position: absolute; left: 39.7404%; top: 57.2282%; border-radius: 50%; opacity: 0.0840009; filter: blur(1px);"></div><div style="width: 5.63434px; height: 5.63434px; background: rgb(251, 221, 197); position: absolute; left: 23.6792%; top: 87.3939%; border-radius: 50%; opacity: 0.417316; filter: blur(1px);"></div><div style="width: 3.43106px; height: 3.43106px; background: rgb(217, 164, 65); position: absolute; left: 24.4395%; top: 92.7298%; border-radius: 50%; opacity: 0.104524; filter: blur(1px);"></div></div>
+<!-- Top Navigation Shell (Fixed) -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-outline-variant/10 shadow-[0_0_30px_rgba(109,88,69,0.08)] transition-all duration-300 ease-in-out">
+<div class="flex items-center justify-between px-gutter w-full max-w-[480px] mx-auto h-16">
+<button class="text-primary hover:text-primary-container transition-colors">
+
+</button>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">Vallumi Papelaria</h1>
+<button class="text-primary hover:text-primary-container transition-colors">
+
+</button>
+</div>
+</header>
+<main class="relative w-full max-w-[480px] mx-auto pt-24 pb-32 px-gutter min-h-screen">
+<!-- Profile Section -->
+<section class="flex flex-col items-center mb-stack-lg relative">
+<!-- Sparkles around logo -->
+<div class="absolute -top-4 -left-4 sparkle-anim text-primary-container opacity-40">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="absolute top-8 -right-4 sparkle-anim text-primary-container opacity-30 delay-700">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="relative p-1 rounded-full border-2 border-primary-container shadow-xl">
+<img alt="Vallumi Papelaria Logo" class="w-24 h-24 rounded-full object-cover" src="assets/logo.png">
+</div>
+<div class="mt-stack-md text-center">
+<h2 class="font-headline-md text-headline-md text-primary leading-tight">Vallumi</h2>
+<p class="font-body-md text-body-md text-secondary mt-base italic">"Papelaria que inspira, detalhes que encantam."</p>
+</div>
+<!-- Decorative Divider -->
+<div class="flex items-center gap-stack-sm w-full max-w-[120px] mt-stack-md opacity-30">
+<div class="h-[0.5px] flex-1 bg-primary"></div>
+<span class="material-symbols-outlined text-primary text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<div class="h-[0.5px] flex-1 bg-primary"></div>
+</div>
+</section>
+<!-- Main Buttons Section -->
+<div class="flex flex-col gap-stack-md">
+<!-- WhatsApp Link -->
+<a class="group relative block w-full overflow-hidden glass-card rounded-xl p-6 transition-all duration-500 hover:scale-[1.02] active:scale-95 shadow-[0_10px_30px_rgba(109,88,69,0.05)] hover:shadow-[0_20px_40px_rgba(109,88,69,0.12)] border border-outline-variant/10" href="https://wa.me/5583998393877?text=Ol%C3%A1%2C%20Gostaria%20de%20fazer%20um%20pedido" target="_blank">
+<div class="shimmer absolute inset-0 pointer-events-none"></div>
+<div class="flex items-center gap-gutter">
+<div class="flex items-center justify-center w-14 h-14 rounded-full bg-primary-container/10 text-primary">
+  <i class="fa-brands fa-whatsapp" style="color:#25D366; font-size: 1.75rem;"></i>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-sm text-headline-sm text-primary group-hover:text-primary-container transition-colors">Faça seu pedido</h3>
+<p class="font-body-md text-body-md text-secondary opacity-80">Atendimento rápido e personalizado</p>
+</div>
+<span class="material-symbols-outlined text-primary-container/40 group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</a>
+<!-- Instagram Link -->
+<a class="group relative block w-full overflow-hidden glass-card rounded-xl p-6 transition-all duration-500 hover:scale-[1.02] active:scale-95 shadow-[0_10px_30px_rgba(109,88,69,0.05)] hover:shadow-[0_20px_40px_rgba(109,88,69,0.12)] border border-outline-variant/10" href="https://www.instagram.com/vallumistudio?igsh=MTNjYWx0ZWk2NnlrNg==" target="_blank">
+<div class="shimmer absolute inset-0 pointer-events-none"></div>
+<div class="flex items-center gap-gutter">
+<div class="flex items-center justify-center w-12 h-12 rounded-full bg-primary-container/10 text-primary">
+<i class="fa-brands fa-instagram" style="color:#d325bc; font-size: 1.75rem;"></i>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-sm text-headline-sm text-primary group-hover:text-primary-container transition-colors">Instagram</h3>
+<p class="font-body-md text-body-md text-secondary opacity-80">Conheça nossos produtos e novidades</p>
+</div>
+<span class="material-symbols-outlined text-primary-container/40 group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</a>
+<!-- Decorative Bio Card -->
+<div class="relative mt-stack-md p-stack-md bg-surface-container/50 rounded-xl border border-outline-variant/10 text-center">
+<span class="material-symbols-outlined absolute top-4 right-4 text-primary-container/30 text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<p class="font-body-md text-body-md text-secondary-fixed-variant italic">
+                    Nossa missão é transformar papéis em memórias, criando peças artesanais que celebram a sua jornada.
+                </p>
+</div>
+</div>
+<!-- Secondary Small Links -->
+
+</main>
+<!-- Footer Shell -->
+<footer class="w-full py-stack-lg flex flex-col items-center gap-base px-gutter text-center border-t border-outline-variant/20 bg-transparent mb-16">
+<p class="font-label-md text-label-md text-primary font-semibold">   © 2026 <a href="https://www.instagram.com/_guilhermevalentimsec/" class="text-primary hover:text-primary-container transition-colors" target="_blank" >Guilherme Dev</a>.  Todos os direitos reservados.</p>
+<p class="font-body-md text-body-md text-secondary opacity-80">Feito com carinho para tornar momentos especiais.</p>
+
+</footer>
+<!-- Bottom Navigation Shell (Fixed Mobile Only) -->
+
+<!-- Micro-interactions Script -->
+<script>
+        // Floating sparkles animation
+        const container = document.getElementById('particles');
+        const colors = ['#D9A441', '#7d5700', '#fbddc5'];
+        
+        function createParticle() {
+            const p = document.createElement('div');
+            const size = Math.random() * 4 + 2;
+            p.style.width = `${size}px`;
+            p.style.height = `${size}px`;
+            p.style.background = colors[Math.floor(Math.random() * colors.length)];
+            p.style.position = 'absolute';
+            p.style.left = `${Math.random() * 100}%`;
+            p.style.top = `${Math.random() * 100}%`;
+            p.style.borderRadius = '50%';
+            p.style.opacity = Math.random() * 0.5;
+            p.style.filter = 'blur(1px)';
+            
+            container.appendChild(p);
+
+            const duration = Math.random() * 10 + 10;
+            p.animate([
+                { transform: 'translateY(0) translateX(0)', opacity: 0 },
+                { opacity: 0.5, offset: 0.5 },
+                { transform: `translateY(-${Math.random() * 100 + 50}px) translateX(${Math.random() * 20 - 10}px)`, opacity: 0 }
+            ], {
+                duration: duration * 1000,
+                iterations: Infinity
+            });
+        }
+
+        for(let i=0; i<15; i++) {
+            createParticle();
+        }
+
+        // Header transparency scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+                header.classList.remove('shadow-[0_0_30px_rgba(109,88,69,0.08)]');
+            } else {
+                header.classList.remove('shadow-md');
+                header.classList.add('shadow-[0_0_30px_rgba(109,88,69,0.08)]');
+            }
+        });
+    </script>
+
+
+</body></html>
